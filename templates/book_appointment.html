@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Book Appointment - MediCare{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h2><i class="fas fa-calendar-plus me-2"></i>Book an Appointment</h2></div></div>
+<div class="container py-4">
+<div class="row justify-content-center">
+<div class="col-md-7">
+<div class="card p-4">
+<form method="post">{% csrf_token %}
+<div class="mb-3"><label class="form-label fw-semibold">Select Doctor *</label>{{ form.doctor }}</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-6"><label class="form-label fw-semibold">Date *</label>{{ form.appointment_date }}</div>
+  <div class="col-md-6"><label class="form-label fw-semibold">Time *</label>{{ form.appointment_time }}</div>
+</div>
+<div class="mb-3"><label class="form-label fw-semibold">Reason for Visit *</label>{{ form.reason }}</div>
+<button type="submit" class="btn btn-primary w-100 py-2"><i class="fas fa-calendar-check me-2"></i>Book Appointment</button>
+</form>
+</div>
+<div class="card p-3 mt-3 bg-light">
+  <h6><i class="fas fa-info-circle text-primary me-2"></i>Note</h6>
+  <p class="text-muted small mb-0">Your appointment will be submitted for approval. You will see the status update on your dashboard. Please arrive 10 minutes early.</p>
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

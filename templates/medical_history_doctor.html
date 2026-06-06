@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Patient Records - MediCare{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h2><i class="fas fa-notes-medical me-2"></i>Patient Medical Records</h2></div></div>
+<div class="container py-4">
+<div class="card p-4 mb-4">
+<form method="get" class="row g-3 align-items-end">
+  <div class="col-md-8"><label class="form-label fw-semibold">Select Patient</label>
+    <select name="patient" class="form-control">
+      <option value="">-- Choose a Patient --</option>
+      {% for p in patients %}<option value="{{ p.pk }}" {% if selected_patient.pk == p.pk %}selected{% endif %}>{{ p.get_full_name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4"><button type="submit" class="btn btn-primary w-100">View Records</button></div>
+</form>
+</div>
+{% if selected_patient %}
+<h5 class="fw-bold mb-3">Records for {{ selected_patient.get_full_name }}</h5>
+{% for rec in records %}
+<div class="card p-4 mb-3">
+  <div class="d-flex justify-content-between mb-2">
+    <h6 class="fw-bold">{{ rec.date }}</h6>
+    {% if rec.appointment %}<small class="text-muted">Appt #{{ rec.appointment.pk }}</small>{% endif %}
+  </div>
+  <p><strong>Diagnosis:</strong> {{ rec.diagnosis }}</p>
+  {% if rec.prescription %}<p><strong>Prescription:</strong> {{ rec.prescription }}</p>{% endif %}
+  {% if rec.notes %}<p><strong>Notes:</strong> {{ rec.notes }}</p>{% endif %}
+</div>
+{% empty %}<p class="text-muted">No records for this patient.</p>{% endfor %}
+{% endif %}
+</div>
+{% endblock %}

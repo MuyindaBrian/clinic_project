@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Messages - Admin{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h2><i class="fas fa-envelope me-2"></i>Contact Messages</h2></div></div>
+<div class="container py-4">
+<div class="card">
+<div class="table-responsive">
+<table class="table table-hover mb-0">
+<thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+{% for msg in messages_list %}
+<tr class="{% if not msg.is_read %}table-warning{% endif %}">
+  <td>{{ msg.name }}</td>
+  <td>{{ msg.email }}</td>
+  <td>{{ msg.subject }}</td>
+  <td>{{ msg.created_at|date:"M d, Y" }}</td>
+  <td>{% if msg.is_read %}<span class="badge bg-secondary">Read</span>{% else %}<span class="badge bg-warning text-dark">Unread</span>{% endif %}</td>
+  <td>
+    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#msg{{ msg.pk }}">View</button>
+    {% if not msg.is_read %}<a href="{% url 'mark_message_read' msg.pk %}" class="btn btn-sm btn-outline-success ms-1">Mark Read</a>{% endif %}
+  </td>
+</tr>
+<div class="modal fade" id="msg{{ msg.pk }}" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+<div class="modal-header"><h5 class="modal-title">{{ msg.subject }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body"><p><strong>From:</strong> {{ msg.name }} ({{ msg.email }})</p><p>{{ msg.message }}</p></div>
+</div></div></div>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+</div>
+{% endblock %}

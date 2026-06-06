@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Schedules - MediCare{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h2><i class="fas fa-calendar-alt me-2"></i>Doctor Schedules</h2></div></div>
+<div class="container py-4">
+<div class="card p-4 mb-4">
+<form method="get" class="row g-3 align-items-end">
+  <div class="col-md-8"><label class="form-label fw-semibold">Select Doctor</label>
+    <select name="doctor" class="form-control">
+      <option value="">-- Choose a Doctor --</option>
+      {% for doc in doctors %}<option value="{{ doc.pk }}" {% if selected_doctor.pk == doc.pk %}selected{% endif %}>Dr. {{ doc.user.get_full_name }} — {{ doc.get_specialization_display }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4"><button type="submit" class="btn btn-primary w-100"><i class="fas fa-search me-1"></i>View Schedule</button></div>
+</form>
+</div>
+{% if selected_doctor %}
+<div class="card p-4">
+  <h5 class="fw-bold mb-3">Dr. {{ selected_doctor.user.get_full_name }} — {{ selected_doctor.get_specialization_display }}</h5>
+  <p class="text-muted">{{ selected_doctor.bio }}</p>
+  {% if schedules %}
+  <div class="table-responsive">
+  <table class="table table-bordered">
+    <thead class="table-light"><tr><th>Day</th><th>Start Time</th><th>End Time</th><th>Max Patients</th></tr></thead>
+    <tbody>
+    {% for s in schedules %}
+    <tr><td>{{ s.get_day_of_week_display }}</td><td>{{ s.start_time }}</td><td>{{ s.end_time }}</td><td>{{ s.max_appointments }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <a href="{% url 'book_appointment' %}" class="btn btn-primary"><i class="fas fa-calendar-plus me-1"></i>Book with this Doctor</a>
+  {% else %}<p class="text-muted">No schedule set for this doctor.</p>{% endif %}
+</div>
+{% endif %}
+</div>
+{% endblock %}

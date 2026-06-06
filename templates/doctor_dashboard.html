@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Dashboard - MediCare{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h2><i class="fas fa-user-md me-2"></i>Doctor Dashboard</h2><p class="mb-0">Dr. {{ user.get_full_name }} — {{ doctor.get_specialization_display }}</p></div></div>
+<div class="container py-4">
+<div class="row g-4 mb-4">
+  <div class="col-md-3"><div class="card stat-card"><div class="icon text-primary"><i class="fas fa-calendar-day"></i></div><h4>{{ today_appointments.count }}</h4><p class="text-muted mb-0">Today's Appointments</p></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="icon text-warning"><i class="fas fa-hourglass-half"></i></div><h4>{{ pending_count }}</h4><p class="text-muted mb-0">Pending Approvals</p></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="icon text-success"><i class="fas fa-calendar-check"></i></div><h4>{{ total_appointments }}</h4><p class="text-muted mb-0">Total Appointments</p></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="icon text-info"><i class="fas fa-calendar-alt"></i></div><h4>{{ schedules.count }}</h4><p class="text-muted mb-0">Active Schedule Days</p></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-md-8">
+    <div class="card p-4">
+      <h5 class="fw-bold mb-3"><i class="fas fa-calendar-day me-2 text-primary"></i>Today's Appointments</h5>
+      {% for appt in today_appointments %}
+      <div class="card appointment-card p-3 mb-2">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ appt.patient.get_full_name }}</strong>
+            <br><small class="text-muted"><i class="fas fa-clock me-1"></i>{{ appt.appointment_time }} — {{ appt.reason|truncatechars:50 }}</small>
+          </div>
+          <div>
+            <span class="badge badge-{{ appt.status }}">{{ appt.get_status_display }}</span>
+            {% if appt.status == 'pending' %}
+            <a href="{% url 'update_appointment' appt.pk %}" class="btn btn-sm btn-warning ms-1">Review</a>
+            {% elif appt.status == 'approved' %}
+            <a href="{% url 'add_medical_record' appt.pk %}" class="btn btn-sm btn-success ms-1">Add Record</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}<p class="text-muted">No appointments today.</p>{% endfor %}
+      <a href="{% url 'my_appointments' %}" class="btn btn-outline-primary btn-sm mt-2">All Appointments</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4">
+      <h5 class="fw-bold mb-3"><i class="fas fa-clock me-2 text-primary"></i>My Schedule</h5>
+      {% for sch in schedules %}
+      <div class="d-flex justify-content-between mb-2 pb-2 border-bottom">
+        <span class="fw-semibold">{{ sch.get_day_of_week_display }}</span>
+        <small class="text-muted">{{ sch.start_time }} - {{ sch.end_time }}</small>
+      </div>
+      {% empty %}<p class="text-muted small">No schedule set.</p>{% endfor %}
+      <a href="{% url 'medical_history' %}" class="btn btn-outline-success btn-sm mt-2 w-100">Patient Records</a>
+    </div>
+  </div>
+</div>
+</div>
+{% endblock %}
